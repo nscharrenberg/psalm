@@ -363,7 +363,8 @@ class MultiModelUnlearningAnalyzer:
         df = self._split_selector(analyze_split).copy()
         # Per-sample per-category average
         # We need to average across metrics for the same (model, sample, category)
-        sample_key = ["model", "ti_id"]
+        # one row per scored output: ti_id identifies a work, so add the question
+        sample_key = ["model", "ti_id", "question"]
         if analyze_split == "both":
             sample_key.append("split")
         agg = (

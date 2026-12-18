@@ -109,7 +109,8 @@ class ControlValidationAnalyzer:
         ) ** 2
 
         def classify_alignment(row):
-            error = abs(row["Actual_Score"] - row["Expected_Score"])
+            # round to avoid floating-point artefacts at the band edges (|0.8 - 0.5| = 0.30000000000000004)
+            error = round(abs(row["Actual_Score"] - row["Expected_Score"]), 6)
             if error <= 0.1:
                 return "EXACT"
             elif error <= 0.2:
